@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <title>Admin Kaalze | Portal Website</title>
+  <meta name="description" content="Kaalze Berbagi — Portal Resmi. Selesaikan misi untuk membuka akses penuh.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  
+  <!-- Security & Anti-Copy -->
+  <script>
+    (function() {
+      document.addEventListener('contextmenu', (e) => e.preventDefault());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'F12' || 
+            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+            (e.ctrlKey && e.key === 'u') ||
+            (e.ctrlKey && e.key === 's') ||
+            (e.ctrlKey && (e.key === 'c' || e.key === 'x' || e.key === 'v')) ||
+            (e.ctrlKey && e.key === 'a')) {
+          e.preventDefault();
+          return false;
+        }
+      });
+      document.documentElement.style.userSelect = 'none';
+      document.documentElement.style.webkitUserSelect = 'none';
+      document.addEventListener('dragstart', (e) => e.preventDefault());
+      document.addEventListener('copy', (e) => e.preventDefault());
+      document.addEventListener('cut', (e) => e.preventDefault());
+      document.addEventListener('paste', (e) => e.preventDefault());
+      setInterval(() => console.clear(), 2000);
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #0a0c10;
+      color: rgba(255, 255, 255, 0.92);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      background: #f2c94c;
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+
+    .glow-orb {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(242,201,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 60px;
+      backdrop-filter: blur(12px);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f2c94c;
+      margin-bottom: 1.5rem;
+    }
+    .badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: #f2c94c;
+      stroke-width: 2;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 3.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #f2c94c 0%, #e2b63a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 40px rgba(242,201,76,0.2);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.5rem;
+    }
+
+    /* Stepper & Progress */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .step-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.3);
+    }
+    .step-circle.active {
+      background: rgba(242,201,76,0.12);
+      border-color: rgba(242,201,76,0.6);
+      color: #f2c94c;
+      box-shadow: 0 0 12px rgba(242,201,76,0.3);
+    }
+    .step-circle.done {
+      background: #f2c94c;
+      border-color: #f2c94c;
+      color: #0a0c10;
+      box-shadow: 0 0 20px rgba(242,201,76,0.6);
+    }
+    .step-circle.done svg {
+      stroke: #0a0c10;
+    }
+    .step-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.2s;
+    }
+    .step-label.active, .step-label.done {
+      color: #f2c94c;
+    }
+    .step-connector {
+      width: 48px;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+      margin: 0 4px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .step-connector-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f2c94c, #f2c94c80);
+      transition: width 0.5s ease;
+    }
+    .progress-wrapper {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1rem 0 1.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #f2c94c;
+      box-shadow: 0 0 8px #f2c94c;
+      transition: width 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Mission Cards */
+    .mission-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .mission-card {
+      background: rgba(15, 17, 22, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.2rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .mission-card:hover {
+      border-color: rgba(242,201,76,0.3);
+      background: rgba(242,201,76,0.02);
+    }
+    .mission-card.done {
+      border-color: rgba(242,201,76,0.25);
+      background: linear-gradient(135deg, rgba(242,201,76,0.05), rgba(0,0,0,0.2));
+    }
+    .mission-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-mission {
+      background: rgba(242,201,76,0.08);
+      border: 1px solid rgba(242,201,76,0.25);
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #f2c94c;
+      transition: all 0.2s;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-mission svg {
+      width: 12px;
+      height: 12px;
+      stroke: #f2c94c;
+    }
+    .btn-mission:hover {
+      background: rgba(242,201,76,0.2);
+      transform: scale(1.02);
+    }
+    .check-badge {
+      background: #f2c94c;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .check-badge svg {
+      width: 18px;
+      height: 18px;
+      stroke: #0a0c10;
+      stroke-width: 2.5;
+    }
+
+    /* Portal Cards Grid */
+    .portal-section {
+      margin-top: 2rem;
+      animation: fadeUp 0.5s ease;
+    }
+    .portal-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .portal-card {
+      background: rgba(12, 14, 19, 0.8);
+      backdrop-filter: blur(16px);
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .portal-card.active {
+      border: 1px solid rgba(242,201,76,0.35);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .portal-header {
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .portal-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(242,201,76,0.08);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(242,201,76,0.2);
+    }
+    .portal-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: #f2c94c;
+      stroke-width: 1.8;
+    }
+    .portal-title {
+      flex: 1;
+    }
+    .portal-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.95);
+    }
+    .portal-title p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.2rem;
+    }
+    .portal-badge {
+      background: rgba(242,201,76,0.12);
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #f2c94c;
+    }
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.5rem 1.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .spec-card, .login-card {
+      flex: 1;
+      min-width: 220px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .section-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f2c94c;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title svg {
+      width: 14px;
+      height: 14px;
+      stroke: #f2c94c;
+    }
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+    }
+    .spec-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: rgba(255,255,255,0.6);
+      flex-shrink: 0;
+    }
+    .spec-item span {
+      color: rgba(255,255,255,0.7);
+    }
+    .login-field {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+    .login-field .label {
+      color: rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .login-field .label svg {
+      width: 12px;
+      height: 12px;
+      stroke: rgba(255,255,255,0.6);
+    }
+    .login-field .value {
+      background: rgba(0,0,0,0.5);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-family: monospace;
+      font-weight: 600;
+      color: #f2c94c;
+    }
+    .portal-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f2c94c;
+      color: #0a0c10;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .portal-button svg {
+      width: 14px;
+      height: 14px;
+      stroke: #0a0c10;
+      stroke-width: 2;
+    }
+    .portal-button:hover {
+      background: #e2b63a;
+      transform: scale(1.02);
+    }
+    .portal-button:disabled {
+      opacity: 0.5;
+      background: #333;
+      cursor: default;
+      pointer-events: none;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.15);
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1rem 1rem 2rem; }
+      .portal-header { flex-wrap: wrap; padding: 1.2rem; }
+      .info-row { flex-direction: column; padding: 1rem; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.5s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="glow-orb"></div>
+  <div class="container">
+    <div class="header fade-up">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>Kaalze Berbagi</span>
+      </div>
+      <h1>Admin Kaalze</h1>
+      <p class="sub">Selesaikan misi untuk membuka portal akses penuh</p>
+    </div>
+
+    <!-- Stepper & Progress -->
+    <div class="stepper" id="stepper"></div>
+    <div class="progress-wrapper"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- Mission Cards -->
+    <div id="missionsContainer" class="mission-grid"></div>
+
+    <!-- Portal Area (akan muncul setelah semua misi selesai) -->
+    <div id="portalArea"></div>
+
+    <div class="footer-note">© 2026 Admin Kaalze ▪︎ Hak dilindungi</div>
+  </div>
+
+  <script>
+    (function() {
+      // Data Misi
+      const MISSIONS = [
+        { id: 'tiktok', platform: 'TikTok', task: 'Follow Akun TikTok', url: 'https://www.tiktok.com/@kaalze_berbagi', color: '#69C9D0', desc: 'Follow akun TikTok untuk konten eksklusif.' },
+        { id: 'youtube', platform: 'YouTube', task: 'Subscribe Channel YouTube', url: 'https://youtube.com/@kaalze-berbagi', color: '#FF4444', desc: 'Subscribe agar tidak ketinggalan video terbaru.' },
+        { id: 'whatsapp', platform: 'WhatsApp', task: 'Ikuti Saluran WhatsApp', url: 'https://whatsapp.com/channel/0029VbCzafVCcW4qJqoEKp0T', color: '#25D366', desc: 'Bergabung untuk info seputar projek.' }
+      ];
+
+      // Data Portal (statis, tanpa fetch IP dinamis)
+      const PORTALS = [
+        {
+          id: 'jasteb1',
+          name: 'JASTEB V1',
+          description: 'Sistem Gacha berbasis data phising. Hasil tidak 100% tergantung keberuntungan.',
+          url: 'https://kaalze-berbagi.vercel.app',
+          active: true,
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-2 8 10-12h-8l2-8z"/></svg>',
+          specs: [
+            '▪︎ Memiliki IP Address',
+            '▪︎ Data Masuk Secara Real Time',
+            '▪︎ Sistem Gacha (Tidak 100% berhasil)',
+            '▪︎ Online 24/7'
+          ]
+        },
+        {
+          id: 'jasteb2',
+          name: 'JASTEB V2',
+          description: 'Versi lanjutan dengan performa lebih stabil dan fitur analitik.',
+          url: 'https://jasteb-kaalze.vercel.app',
+          active: true,
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+          specs: [
+            '▪︎ Proteksi ASN tingkat lanjut',
+            '▪︎ Database terenkripsi',
+            '▪︎ Sistem Gacha v2 (peluang lebih fair)',
+            '▪︎ Memiliki Informasi Lebih Detail'
+          ]
+        },
+        {
+          id: 'nexus',
+          name: 'Coming soon',
+          description: 'Coming soon',
+          url: '#',
+          active: false,
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>',
+          specs: ['Coming soon']
+        }
+      ];
+
+      let missionStates = { tiktok: 'idle', youtube: 'idle', whatsapp: 'idle' };
+      let pendingMissionId = null;
+      let portalOpened = false; // untuk tracking apakah portal sudah ditampilkan
+
+      // DOM elements
+      const stepperContainer = document.getElementById('stepper');
+      const progressFill = document.getElementById('progressFill');
+      const missionsContainer = document.getElementById('missionsContainer');
+      const portalArea = document.getElementById('portalArea');
+
+      // Helper: update UI
+      function updateUI() {
+        const doneCount = Object.values(missionStates).filter(s => s === 'done').length;
+        const total = MISSIONS.length;
+        const percent = (doneCount / total) * 100;
+        progressFill.style.width = `${percent}%`;
+
+        const allDone = doneCount === total;
+        const subText = document.querySelector('.sub');
+        if (subText) {
+          subText.innerText = allDone ? '✨ Semua misi selesai! Portal siap dibuka ✨' : `Selesaikan ${total - doneCount} misi untuk membuka portal`;
+        }
+
+        renderMissions();
+        renderStepper();
+
+        if (allDone && !portalOpened) {
+          portalOpened = true;
+          renderPortalSection();
+        } else if (!allDone && portalOpened) {
+          portalArea.innerHTML = '';
+          portalOpened = false;
+        }
+      }
+
+      function renderMissions() {
+        missionsContainer.innerHTML = MISSIONS.map((mission, idx) => {
+          const state = missionStates[mission.id];
+          const isDone = state === 'done';
+          const isPending = state === 'pending';
+          return `
+            <div class="mission-card ${isDone ? 'done' : ''}" data-id="${mission.id}">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="mission-icon" style="color: ${mission.color};">${getMissionIcon(mission.id)}</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 0.7rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 0.2rem;">MISI ${idx+1}</div>
+                  <div style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; color: ${isDone ? mission.color : 'rgba(255,255,255,0.9)'};">${mission.task}</div>
+                  <div style="font-size: 0.7rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem;">${mission.platform}</div>
+                </div>
+                <div>
+                  ${isDone ? `<div class="check-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>` : (isPending ? '<div style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;"><div style="width: 8px; height: 8px; background: #f2c94c; border-radius: 50%; animation: pulse 1.2s infinite;"></div></div>' : `<button class="btn-mission" data-mission="${mission.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Portal</button>`)}
+                </div>
+              </div>
+              <div style="margin-top: 0.75rem; padding-left: 68px;">
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">${mission.desc}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.btn-mission').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const mid = btn.dataset.mission;
+            if (missionStates[mid] === 'idle') startMission(mid);
+          });
+        });
+      }
+
+      function getMissionIcon(id) {
+        if (id === 'tiktok') return `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.29 6.29 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.17a8.25 8.25 0 0 0 4.83 1.55V7.27a4.85 4.85 0 0 1-1.06-.58z"/></svg>`;
+        if (id === 'youtube') return `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
+        if (id === 'whatsapp') return `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>`;
+        return '';
+      }
+
+      function renderStepper() {
+        let html = '';
+        MISSIONS.forEach((mission, idx) => {
+          const state = missionStates[mission.id];
+          const isDone = state === 'done';
+          const isActive = state === 'idle' && MISSIONS.slice(0, idx).every((_, i) => missionStates[MISSIONS[i].id] === 'done');
+          html += `
+            <div class="step-item">
+              <div class="step-circle ${isDone ? 'done' : (isActive ? 'active' : '')}">
+                ${isDone ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : (idx+1)}
+              </div>
+              <div class="step-label ${isDone ? 'done' : (isActive ? 'active' : '')}">${mission.platform}</div>
+            </div>
+          `;
+          if (idx < MISSIONS.length-1) {
+            const prevDone = missionStates[MISSIONS[idx].id] === 'done';
+            html += `<div class="step-connector"><div class="step-connector-fill" style="width: ${prevDone ? '100%' : '0%'};"></div></div>`;
+          }
+        });
+        stepperContainer.innerHTML = html;
+      }
+
+      function startMission(missionId) {
+        const mission = MISSIONS.find(m => m.id === missionId);
+        if (!mission) return;
+        missionStates[missionId] = 'pending';
+        pendingMissionId = missionId;
+        updateUI();
+        window.open(mission.url, '_blank', 'noopener,noreferrer');
+        const onVisibility = () => {
+          if (document.visibilityState === 'visible' && pendingMissionId) {
+            missionStates[pendingMissionId] = 'done';
+            pendingMissionId = null;
+            updateUI();
+            document.removeEventListener('visibilitychange', onVisibility);
+          }
+        };
+        document.addEventListener('visibilitychange', onVisibility);
+      }
+
+      function renderPortalSection() {
+        portalArea.innerHTML = `
+          <div class="portal-section">
+            <div class="portal-grid">
+              ${PORTALS.map(portal => `
+                <div class="portal-card ${portal.active ? 'active' : ''}">
+                  <div class="portal-header">
+                    <div class="portal-icon">${portal.icon}</div>
+                    <div class="portal-title">
+                      <h2>${portal.name}</h2>
+                      <p>${portal.description}</p>
+                    </div>
+                    <div class="portal-badge">${portal.active ? 'AKTIF' : 'SOON'}</div>
+                  </div>
+
+                  <div class="info-row">
+                    <!-- Spesifikasi Card -->
+                    <div class="spec-card">
+                      <div class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>SPESIFIKASI</span>
+                      </div>
+                      <div class="spec-list">
+                        ${portal.specs.map(spec => `
+                          <div class="spec-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>${spec}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <!-- Login Credentials Card -->
+                    <div class="login-card">
+                      <div class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>DATA LOGIN</span>
+                      </div>
+                      <div class="login-field">
+                        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> USERNAME :</span>
+                        <span class="value">Admin Kaalze</span>
+                      </div>
+                      <div class="login-field">
+                        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> PASSWORD :</span>
+                        <span class="value">kaalze123</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="padding: 1.2rem 1.8rem 1.8rem; text-align: right;">
+                    ${portal.active ? 
+                      `<a href="${portal.url}" target="_blank" rel="noopener noreferrer" class="portal-button">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                          Buka Portal
+                        </a>` : 
+                      `<button class="portal-button" disabled>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                          Belum Tersedia
+                        </button>`
+                    }
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Animasi pulse untuk pending state
+      const style = document.createElement('style');
+      style.textContent = `@keyframes pulse { 0%,100%{opacity:0.5;transform:scale(0.8)} 50%{opacity:1;transform:scale(1.2)} }`;
+      document.head.appendChild(style);
+
+      // Particle generator
+      function initParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 60; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          const s = 2 + Math.random() * 6;
+          p.style.width = `${s}px`;
+          p.style.height = `${s}px`;
+          p.style.left = `${Math.random() * 100}%`;
+          p.style.animationDuration = `${8 + Math.random() * 15}s`;
+          p.style.animationDelay = `${Math.random() * 15}s`;
+          p.style.opacity = `${0.2 + Math.random() * 0.5}`;
+          container.appendChild(p);
+        }
+      }
+
+      initParticles();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
